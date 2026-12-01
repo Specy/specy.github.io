@@ -2,6 +2,8 @@
 // Browser storage belongs to this address and would not follow people to the new one, so anyone
 // with songs, folders, themes or keybinds stays, and so does anyone running the installed PWA or
 // the Play Store TWA. Anything uncertain (old browser, storage error) counts as "stay".
+// The privacy policy pages never redirect: the Play Store listings link to them, and their
+// reviewers must find the policy at that address.
 //
 // The root page loads this directly. After replacing genshinMusic/ or skyMusic/ with a new build,
 // run `npm run inject-legacy-redirect` to add it to their pages.
@@ -21,6 +23,9 @@
     } else {
         return;
     }
+    // GitHub Pages serves /privacy from privacy.html, so both spellings reach the same page
+    var page = location.pathname.slice(prefix.length).replace(/\/$/, '');
+    if (page === '/privacy' || page === '/privacy.html') return;
 
     try {
         // A TWA launch only carries this referrer on its first page, so remember it for the session
